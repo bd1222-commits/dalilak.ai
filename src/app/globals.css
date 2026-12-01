@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #790d43;
+  --color-brand-primary-dark: #5e0933;
+  --color-brand-secondary: #f2b99f;
+  --color-brand-ink: #151515;
+  --color-brand-bg: #f8f9fc;
+  --color-brand-surface: #ffffff;
+  --font-heading: var(--font-foda), "Foda", sans-serif;
+  --font-body: var(--font-lifta), "Lifta", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8f9fc;
+    color: #151515;
+  }
+
+  body {
+    font-family: var(--font-lifta), "Lifta", sans-serif;
+    background-color: #f8f9fc;
+    color: #151515;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-foda), "Foda", sans-serif;
+    color: #151515;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  a,
+  span,
+  p,
+  li {
+    font-family: var(--font-lifta), "Lifta", sans-serif;
+  }
+}
+
+.font-foda {
+  font-family: var(--font-foda), "Foda", sans-serif;
+}
+
+.font-lifta {
+  font-family: var(--font-lifta), "Lifta", sans-serif;
+}
+
+/* خلفية شبكية خفيفة جداً مستوحاة من ألوان الهوية */
+.dalilak-hero-surface {
+  background-color: #f8f9fc;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(242, 185, 159, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(121, 13, 67, 0.08) 0%, transparent 45%);
+}
+
+/* بطاقة موحدة أنيقة بحدود ناعمة وظل خفيف */
+.dalilak-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(121, 13, 67, 0.1);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 20px rgba(21, 21, 21, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dalilak-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(121, 13, 67, 0.25);
+  box-shadow: 0 12px 28px rgba(121, 13, 67, 0.08);
+}
+
+/* تحسين شريط التمرير */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f9fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(121, 13, 67, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #790d43;
+}
