@@ -18,6 +18,7 @@ import {
   togglePromptPublishAction,
 } from "@/app/admin/actions";
 import { MediaUploadInput } from "@/components/admin/MediaUploadInput";
+import { PROMPT_ICON_OPTIONS, PromptIcon } from "@/components/PromptIcon";
 import { PromptItem } from "@/types/catalog";
 
 interface PromptsManagerClientProps {
@@ -32,6 +33,7 @@ interface PromptFormState {
   recommendedTool: string;
   promptText: string;
   usageTipsAr: string;
+  iconName: string;
   imageUrl: string;
   isPublished: boolean;
   isFeatured: boolean;
@@ -45,6 +47,7 @@ const emptyPromptForm = (): PromptFormState => ({
   recommendedTool: "ChatGPT",
   promptText: "",
   usageTipsAr: "",
+  iconName: "sparkles",
   imageUrl: "",
   isPublished: true,
   isFeatured: false,
@@ -82,6 +85,7 @@ export function PromptsManagerClient({
       recommendedTool: p.recommendedTool,
       promptText: p.promptText,
       usageTipsAr: p.usageTipsAr,
+      iconName: p.iconName ?? "sparkles",
       imageUrl: p.imageUrl ?? "",
       isPublished: p.isPublished ?? true,
       isFeatured: p.isFeatured,
@@ -102,6 +106,7 @@ export function PromptsManagerClient({
     fd.append("recommended_tool", form.recommendedTool);
     fd.append("prompt_text", form.promptText);
     fd.append("usage_tips_ar", form.usageTipsAr);
+    fd.append("icon_name", form.iconName);
     fd.append("image_url", form.imageUrl);
     fd.append("is_published", String(form.isPublished));
     fd.append("is_featured", String(form.isFeatured));
@@ -188,33 +193,41 @@ export function PromptsManagerClient({
               key={p.id}
               className="flex flex-col justify-between gap-4 rounded-2xl border border-[#790D43]/12 bg-[#FFFFFF] p-4 shadow-2xs sm:flex-row sm:items-center"
             >
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-foda text-base text-[#151515]">
-                    {p.titleAr}
-                  </h2>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] ${
-                      published
-                        ? "bg-[#F2B99F]/40 text-[#790D43]"
-                        : "bg-[#151515]/10 text-[#151515]/70"
-                    }`}
-                  >
-                    {published ? "منشور" : "مخفي"}
-                  </span>
-                  {p.isFeatured && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#790D43] px-2.5 py-0.5 text-[10px] text-[#FFFFFF]">
-                      <Home className="h-3 w-3" />
-                      <span>في الرئيسية</span>
+              <div className="flex items-start gap-3.5 min-w-0">
+                <PromptIcon
+                  iconName={p.iconName}
+                  imageUrl={p.imageUrl}
+                  title={p.titleAr}
+                  size="md"
+                />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-foda text-base text-[#151515]">
+                      {p.titleAr}
+                    </h2>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] ${
+                        published
+                          ? "bg-[#F2B99F]/40 text-[#790D43]"
+                          : "bg-[#151515]/10 text-[#151515]/70"
+                      }`}
+                    >
+                      {published ? "منشور" : "مخفي"}
                     </span>
-                  )}
+                    {p.isFeatured && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#790D43] px-2.5 py-0.5 text-[10px] text-[#FFFFFF]">
+                        <Home className="h-3 w-3" />
+                        <span>في الرئيسية</span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 line-clamp-1 text-xs text-[#151515]/75">
+                    {p.shortDescriptionAr}
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#790D43]/80">
+                    {p.categoryAr}
+                  </p>
                 </div>
-                <p className="mt-1 line-clamp-1 text-xs text-[#151515]/75">
-                  {p.shortDescriptionAr}
-                </p>
-                <p className="mt-1 text-[11px] text-[#790D43]/80">
-                  {p.categoryAr} • الأداة المناسبة: {p.recommendedTool}
-                </p>
               </div>
 
               <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -371,8 +384,38 @@ export function PromptsManagerClient({
                 />
               </div>
 
+              <div>
+                <label className="mb-2 block text-xs text-[#151515]">
+                  أيقونة البرومبت
+                </label>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                  {PROMPT_ICON_OPTIONS.map((opt) => {
+                    const selected = form.iconName === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => setForm({ ...form, iconName: opt.key })}
+                        className={`flex flex-col items-center gap-1.5 rounded-xl border p-2.5 text-[11px] transition-colors ${
+                          selected
+                            ? "border-[#790D43] bg-[#F2B99F]/35 text-[#790D43]"
+                            : "border-[#790D43]/15 bg-[#F8F9FC] text-[#151515]/80 hover:border-[#790D43]/40"
+                        }`}
+                      >
+                        <PromptIcon
+                          iconName={opt.key}
+                          title={opt.label}
+                          size="sm"
+                        />
+                        <span className="truncate">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <MediaUploadInput
-                label="صورة اختيارية للبرومبت"
+                label="أو ارفع صورة مخصصة لأيقونة البرومبت (اختياري)"
                 name="image_url"
                 folder="prompts"
                 value={form.imageUrl}

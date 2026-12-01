@@ -107,7 +107,7 @@ create table if not exists public.ebooks (
   category_ar text not null,
   cover_theme text not null default 'burgundy',
   cover_image_url text,
-  download_url text not null,
+  download_url text not null default '',
   pages_label_ar text,
   is_demo_data boolean not null default true,
   is_featured boolean not null default false,
@@ -129,6 +129,7 @@ create table if not exists public.prompts (
   category_ar text not null,
   prompt_text text not null,
   usage_tips_ar text,
+  icon_name text default 'sparkles',
   image_url text,
   is_demo_data boolean not null default true,
   is_featured boolean not null default false,
@@ -138,6 +139,7 @@ create table if not exists public.prompts (
   created_at timestamptz not null default now()
 );
 
+alter table public.prompts add column if not exists icon_name text default 'sparkles';
 alter table public.prompts add column if not exists image_url text;
 alter table public.prompts add column if not exists home_order int not null default 0;
 

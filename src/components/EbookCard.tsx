@@ -1,194 +1,179 @@
-"use client";
-
-import React, { useState } from "react";
-import { BookOpen, ExternalLink, X } from "lucide-react";
+import React from "react";
+import { BookOpen, Download } from "lucide-react";
 import { EbookItem } from "@/types/catalog";
 
 interface EbookCardProps {
   ebook: EbookItem;
 }
 
-function BookCoverIllustration({ ebook }: { ebook: EbookItem }) {
-  if (ebook.coverImageUrl) {
-    return (
-      <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-[#790D43]/12 bg-[#F8F9FC]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={ebook.coverImageUrl}
-          alt={ebook.titleAr}
-          className="h-full w-full object-cover"
-        />
-      </div>
-    );
-  }
+function isValidDownloadUrl(url?: string | null): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.startsWith("#")) return false;
+  return (
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("/")
+  );
+}
 
+function RealisticBookCover({ ebook }: { ebook: EbookItem }) {
   const themeStyles: Record<
     EbookItem["coverTheme"],
-    { bg: string; accent: string; text: string; badgeBg: string }
+    {
+      bg: string;
+      spine: string;
+      accent: string;
+      text: string;
+      badge: string;
+      border: string;
+    }
   > = {
     burgundy: {
-      bg: "bg-[#790D43]",
+      bg: "bg-gradient-to-br from-[#790D43] via-[#680938] to-[#3B041F]",
+      spine: "from-[#4A0627] via-[#8F1552] to-[#3B041F]",
       accent: "bg-[#F2B99F]",
       text: "text-[#FFFFFF]",
-      badgeBg: "bg-[#FFFFFF]/15 text-[#F2B99F]",
+      badge: "bg-[#FFFFFF]/15 text-[#F2B99F]",
+      border: "border-[#F2B99F]/30",
     },
     peach: {
-      bg: "bg-[#F2B99F]",
+      bg: "bg-gradient-to-br from-[#F2B99F] via-[#EBB095] to-[#DF9A7C]",
+      spine: "from-[#C88265] via-[#F5CBB8] to-[#B77256]",
       accent: "bg-[#790D43]",
       text: "text-[#151515]",
-      badgeBg: "bg-[#790D43] text-[#FFFFFF]",
+      badge: "bg-[#790D43] text-[#FFFFFF]",
+      border: "border-[#790D43]/25",
     },
     ink: {
-      bg: "bg-[#151515]",
+      bg: "bg-gradient-to-br from-[#151515] via-[#21151B] to-[#3D0A24]",
+      spine: "from-[#0D0D0D] via-[#3A1728] to-[#151515]",
       accent: "bg-[#F2B99F]",
       text: "text-[#FFFFFF]",
-      badgeBg: "bg-[#790D43] text-[#FFFFFF]",
+      badge: "bg-[#790D43] text-[#FFFFFF]",
+      border: "border-[#F2B99F]/25",
     },
     split: {
-      bg: "bg-gradient-to-br from-[#790D43] via-[#790D43] to-[#151515]",
+      bg: "bg-gradient-to-br from-[#790D43] via-[#54092E] to-[#151515]",
+      spine: "from-[#3D0621] via-[#790D43] to-[#151515]",
       accent: "bg-[#F2B99F]",
       text: "text-[#FFFFFF]",
-      badgeBg: "bg-[#F2B99F] text-[#151515]",
+      badge: "bg-[#F2B99F] text-[#151515]",
+      border: "border-[#F2B99F]/30",
     },
   };
 
-  const style = themeStyles[ebook.coverTheme];
+  const style = themeStyles[ebook.coverTheme] ?? themeStyles.burgundy;
 
   return (
-    <div
-      className={`relative flex h-52 w-full flex-col justify-between overflow-hidden rounded-2xl p-5 ${style.bg} ${style.text}`}
-    >
-      {/* لمسة هندسية نظيفة تحاكي غلاف كتاب رقمي احترافي */}
-      <div
-        className={`pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full opacity-20 ${style.accent}`}
-      />
-      <div className="relative z-10 flex items-center justify-between gap-2">
-        <span className={`rounded-full px-2.5 py-1 text-[10px] ${style.badgeBg}`}>
-          {ebook.categoryAr}
-        </span>
-        <span className="text-[10px] opacity-80">دليلك AI</span>
-      </div>
+    <div className="mx-auto w-full max-w-[240px]">
+      {/* غلاف كتاب ثلاثي الأبعاد مع كعب جانبي وحواف صفحات */}
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-l-2xl rounded-r-md shadow-[0_14px_28px_rgba(21,21,21,0.16)] transition-transform duration-300 group-hover:-translate-y-1">
+        {/* كعب الكتاب على اليمين (RTL) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute top-0 right-0 bottom-0 z-20 w-4 bg-gradient-to-l ${style.spine} shadow-[inset_-2px_0_4px_rgba(0,0,0,0.28)]`}
+        />
 
-      <div className="relative z-10">
-        <div className={`mb-2 h-1 w-10 rounded-full ${style.accent}`} />
-        <h4 className="font-foda text-lg leading-snug text-current">
-          {ebook.titleAr}
-        </h4>
-      </div>
+        {ebook.coverImageUrl ? (
+          <div className="relative h-full w-full bg-[#F8F9FC] pr-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={ebook.coverImageUrl}
+              alt={ebook.titleAr}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        ) : (
+          <div
+            className={`relative flex h-full w-full flex-col justify-between p-5 pr-7 ${style.bg} ${style.text}`}
+          >
+            {/* زخرفة هندسية ناعمة لغلاف الكتاب */}
+            <div
+              className={`pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full opacity-20 ${style.accent}`}
+            />
+            <div
+              className={`pointer-events-none absolute -bottom-12 -left-6 h-28 w-28 rounded-full opacity-15 ${style.accent}`}
+            />
 
-      <div className="relative z-10 flex items-center justify-between text-[11px] opacity-85">
-        <span>{ebook.pagesLabelAr}</span>
-        <BookOpen className="h-4 w-4" />
+            {/* إطار داخلي يحاكي طباعة الأغلفة الاحترافية */}
+            <div
+              className={`relative z-10 flex h-full flex-col justify-between rounded-xl border p-3.5 ${style.border}`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] ${style.badge}`}
+                >
+                  {ebook.categoryAr}
+                </span>
+                <BookOpen className="h-4 w-4 opacity-80" />
+              </div>
+
+              <div className="my-auto py-3">
+                <div className={`mb-2.5 h-1 w-10 rounded-full ${style.accent}`} />
+                <h4 className="font-foda text-lg leading-snug text-current">
+                  {ebook.titleAr}
+                </h4>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-current/15 pt-2.5 text-[10px] opacity-85">
+                <span>دليلك AI</span>
+                <span>{ebook.pagesLabelAr || "كتاب إلكتروني"}</span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
 export function EbookCard({ ebook }: EbookCardProps) {
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const hasValidDownload = isValidDownloadUrl(ebook.downloadUrl);
 
   return (
-    <>
-      <article className="dalilak-card flex h-full flex-col justify-between p-4 sm:p-5">
-        <div>
-          <BookCoverIllustration ebook={ebook} />
+    <article className="dalilak-card group flex h-full flex-col justify-between p-5">
+      <div>
+        <RealisticBookCover ebook={ebook} />
 
-          <div className="mt-4 flex items-center justify-between gap-2">
-            <span className="rounded-full bg-[#F2B99F]/35 px-3 py-1 text-[11px] text-[#790D43]">
-              {ebook.categoryAr}
-            </span>
-            {ebook.isDemoData && (
-              <span className="text-[11px] text-[#151515]/55">
-                نموذج تجريبي
-              </span>
-            )}
-          </div>
+        <div className="mt-5 text-center sm:text-right">
+          <span className="inline-block rounded-full bg-[#F2B99F]/35 px-3 py-1 text-[11px] text-[#790D43]">
+            {ebook.categoryAr}
+          </span>
 
           <h3 className="font-foda mt-3 text-lg text-[#151515]">
             {ebook.titleAr}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#151515]/80">
-            {ebook.shortDescriptionAr}
-          </p>
-        </div>
 
-        <div className="mt-5 pt-3">
-          <button
-            type="button"
-            onClick={() => setPreviewOpen(true)}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#790D43] px-4 py-2.5 text-sm text-[#FFFFFF] transition-colors hover:bg-[#5E0933]"
-          >
-            <BookOpen className="h-4 w-4" />
-            <span>عرض الكتاب والحصول عليه</span>
-          </button>
-        </div>
-      </article>
-
-      {previewOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`معاينة كتاب ${ebook.titleAr}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#151515]/55 p-4 backdrop-blur-xs"
-        >
-          <div className="w-full max-w-lg rounded-3xl border border-[#790D43]/15 bg-[#FFFFFF] p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span className="inline-block rounded-full bg-[#F2B99F]/40 px-3 py-1 text-xs text-[#790D43]">
-                  {ebook.categoryAr}
-                </span>
-                <h3 className="font-foda mt-2 text-xl text-[#151515]">
-                  {ebook.titleAr}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewOpen(false)}
-                aria-label="إغلاق المعاينة"
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F9FC] text-[#151515] hover:bg-[#790D43] hover:text-[#FFFFFF]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <p className="mt-4 text-sm leading-relaxed text-[#151515]/85">
+          {ebook.shortDescriptionAr && (
+            <p className="mt-2 text-sm leading-relaxed text-[#151515]/80">
               {ebook.shortDescriptionAr}
             </p>
-
-            <div className="mt-4 rounded-2xl border border-[#790D43]/12 bg-[#F8F9FC] p-4 text-xs leading-relaxed text-[#151515]/80">
-              <strong className="block text-[#790D43]">
-                تنويه حول ملف الكتاب:
-              </strong>
-              هذا الغلاف والملخص يمثلان محتوى تجريبياً لعرض تصميم قسم الكتب
-              الإلكترونية. سيتم ربط رابط التحميل المباشر (PDF / ePub) من قاعدة
-              بيانات Supabase عند رفع الكتب الفعلية.
-            </div>
-
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
-              <button
-                type="button"
-                onClick={() => setPreviewOpen(false)}
-                className="min-h-[44px] rounded-xl border border-[#790D43]/20 px-5 py-2.5 text-sm text-[#151515] hover:bg-[#F8F9FC]"
-              >
-                إغلاق
-              </button>
-              <a
-                href={ebook.downloadUrl}
-                onClick={(e) => {
-                  if (ebook.downloadUrl.startsWith("#")) {
-                    e.preventDefault();
-                    setPreviewOpen(false);
-                  }
-                }}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#790D43] px-5 py-2.5 text-sm text-[#FFFFFF] hover:bg-[#5E0933]"
-              >
-                <span>جاهز للربط عند النشر</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
+          )}
         </div>
-      )}
-    </>
+      </div>
+
+      {/* زر أساسي وحيد: تحميل الكتاب */}
+      <div className="mt-5 pt-2">
+        {hasValidDownload ? (
+          <a
+            href={ebook.downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#790D43] px-4 py-2.5 text-sm text-[#FFFFFF] transition-colors hover:bg-[#5E0933]"
+          >
+            <Download className="h-4 w-4" />
+            <span>تحميل الكتاب</span>
+          </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-[#790D43]/15 bg-[#F8F9FC] px-4 py-2.5 text-xs text-[#151515]/55"
+          >
+            رابط التحميل غير متاح حالياً
+          </span>
+        )}
+      </div>
+    </article>
   );
 }

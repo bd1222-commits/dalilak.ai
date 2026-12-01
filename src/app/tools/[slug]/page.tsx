@@ -11,7 +11,7 @@ import {
   Languages,
   ShieldAlert,
 } from "lucide-react";
-import { AdSlot } from "@/components/AdSlot";
+import { AdsterraBanner300x250 } from "@/components/AdsterraBanner300x250";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolLogo } from "@/components/ToolLogo";
 import { getAllTools, getToolBySlug } from "@/services/catalog";
@@ -162,11 +162,6 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
                 <h2 className="font-foda text-lg text-[#151515]">
                   بطاقة الخطة المجانية
                 </h2>
-                {tool.isDemoData && (
-                  <span className="rounded-full bg-[#F2B99F]/50 px-2.5 py-0.5 text-[11px] text-[#790D43]">
-                    بيانات تجريبية
-                  </span>
-                )}
               </div>
 
               <dl className="mt-4 space-y-3 text-sm">
@@ -213,7 +208,7 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
               </div>
             </div>
 
-            <AdSlot slotName="tool-detail-inline" variant="inline" />
+            <AdsterraBanner300x250 />
           </aside>
         </div>
       </article>

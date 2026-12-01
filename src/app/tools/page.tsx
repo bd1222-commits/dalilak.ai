@@ -5,9 +5,9 @@ import { ToolsCatalogClient } from "@/components/ToolsCatalogClient";
 import { getAllTools, getToolCategories } from "@/services/catalog";
 
 export const metadata: Metadata = {
-  title: "أدوات الذكاء الاصطناعي والفايب كودينغ (25 أداة)",
+  title: "أدوات الذكاء الاصطناعي والفايب كودينغ",
   description:
-    "استكشف 25 أداة في الفايب كودينغ، الاستضافة وقواعد البيانات، التصميم، والأتمتة مع توضيح قيود الخطط المجانية ودعم اللغة العربية.",
+    "استكشف أبرز أدوات الذكاء الاصطناعي والفايب كودينغ، الاستضافة وقواعد البيانات، التصميم، والأتمتة مع توضيح مزايا وقيود الخطط المجانية.",
 };
 
 interface ToolsPageProps {
@@ -29,7 +29,7 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
       <header className="mb-8 space-y-2">
         <span className="inline-block rounded-full bg-[#F2B99F]/40 px-3.5 py-1 text-xs text-[#790D43]">
-          القسم الأول • 25 أداة مصنّفة
+          القسم الأول • دليل الأدوات
         </span>
         <h1 className="font-foda text-3xl text-[#151515] sm:text-4xl">
           دليل أدوات الذكاء الاصطناعي وبناء المشاريع

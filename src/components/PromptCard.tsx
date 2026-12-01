@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Eye, Sparkles, X } from "lucide-react";
+import { Check, Copy, Eye, X } from "lucide-react";
+import { PromptIcon } from "@/components/PromptIcon";
 import { PromptItem } from "@/types/catalog";
 
 interface PromptCardProps {
@@ -24,37 +25,39 @@ export function PromptCard({ prompt }: PromptCardProps) {
 
   return (
     <>
-      <article className="dalilak-card flex h-full flex-col justify-between p-5 sm:p-6">
+      <article className="dalilak-card flex h-full flex-col justify-between p-4 sm:p-5">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-full bg-[#F2B99F]/40 px-3 py-1 text-[11px] text-[#790D43]">
-              {prompt.categoryAr}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#790D43]/15 bg-[#F8F9FC] px-3 py-1 text-[11px] text-[#151515]">
-              <Sparkles className="h-3 w-3 text-[#790D43]" />
-              {prompt.recommendedTool}
-            </span>
+          {/* غلاف مرئي متناسق مع بطاقات الأدوات يضم أيقونة البرومبت بدون نصوص إضافية فوقها */}
+          <div className="relative flex h-40 w-full flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#790D43] via-[#790D43] to-[#4A0627] p-4 text-[#FFFFFF]">
+            <div className="pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full bg-[#F2B99F] opacity-20" />
+            <div className="pointer-events-none absolute -right-8 -bottom-10 h-24 w-24 rounded-full bg-[#F2B99F] opacity-15" />
+
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <span className="rounded-full bg-[#F2B99F] px-2.5 py-1 text-[10px] text-[#151515]">
+                {prompt.categoryAr}
+              </span>
+              <span className="text-[10px] text-[#F2B99F]">دليلك AI</span>
+            </div>
+
+            <div className="relative z-10 flex items-center gap-3.5">
+              <PromptIcon
+                iconName={prompt.iconName}
+                imageUrl={prompt.imageUrl}
+                title={prompt.titleAr}
+                size="lg"
+              />
+              <h3 className="font-foda line-clamp-2 text-base leading-snug text-[#FFFFFF] sm:text-lg">
+                {prompt.titleAr}
+              </h3>
+            </div>
           </div>
 
-          <h3 className="font-foda mt-4 text-lg text-[#151515]">
-            {prompt.titleAr}
-          </h3>
-          {prompt.imageUrl && (
-            <div className="mt-3 h-36 w-full overflow-hidden rounded-2xl border border-[#790D43]/10 bg-[#F8F9FC]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={prompt.imageUrl}
-                alt={prompt.titleAr}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          )}
-          <p className="mt-2 text-sm leading-relaxed text-[#151515]/80">
+          <p className="mt-4 text-sm leading-relaxed text-[#151515]/85">
             {prompt.shortDescriptionAr}
           </p>
 
           {/* معاينة مقتطفة للبرومبت */}
-          <div className="mt-4 rounded-2xl border border-[#790D43]/10 bg-[#F8F9FC] p-3.5 text-xs leading-relaxed text-[#151515]/75">
+          <div className="mt-3.5 rounded-2xl border border-[#790D43]/10 bg-[#F8F9FC] p-3.5 text-xs leading-relaxed text-[#151515]/75">
             <p className="line-clamp-3 whitespace-pre-line">
               {prompt.promptText}
             </p>
@@ -100,18 +103,21 @@ export function PromptCard({ prompt }: PromptCardProps) {
         >
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#790D43]/15 bg-[#FFFFFF] p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#F2B99F]/40 px-3 py-1 text-xs text-[#790D43]">
+              <div className="flex items-center gap-3.5">
+                <PromptIcon
+                  iconName={prompt.iconName}
+                  imageUrl={prompt.imageUrl}
+                  title={prompt.titleAr}
+                  size="md"
+                />
+                <div>
+                  <span className="inline-block rounded-full bg-[#F2B99F]/40 px-3 py-0.5 text-[11px] text-[#790D43]">
                     {prompt.categoryAr}
                   </span>
-                  <span className="rounded-full bg-[#F8F9FC] px-3 py-1 text-xs text-[#151515]">
-                    الأداة المناسبة: {prompt.recommendedTool}
-                  </span>
+                  <h3 className="font-foda mt-1.5 text-xl text-[#151515]">
+                    {prompt.titleAr}
+                  </h3>
                 </div>
-                <h3 className="font-foda mt-3 text-xl text-[#151515]">
-                  {prompt.titleAr}
-                </h3>
               </div>
 
               <button

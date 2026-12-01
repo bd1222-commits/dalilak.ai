@@ -1,14 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
-import { AdSlot } from "@/components/AdSlot";
+import { AdsterraNativeBanner } from "@/components/AdsterraNativeBanner";
 import { EbookCard } from "@/components/EbookCard";
 import { HeroSearch } from "@/components/HeroSearch";
 import { PromptCard } from "@/components/PromptCard";
 import { ToolCard } from "@/components/ToolCard";
 import { QUICK_CATEGORIES } from "@/data/tools";
 import {
-  getAllTools,
   getFeaturedEbooks,
   getFeaturedPrompts,
   getFeaturedTools,
@@ -16,9 +15,8 @@ import {
 } from "@/services/catalog";
 
 export default async function HomePage() {
-  const [allTools, featuredTools, featuredEbooks, featuredPrompts, siteSettings] =
+  const [featuredTools, featuredEbooks, featuredPrompts, siteSettings] =
     await Promise.all([
-      getAllTools(),
       getFeaturedTools(),
       getFeaturedEbooks(),
       getFeaturedPrompts(),
@@ -87,9 +85,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs text-[#790D43]">
-              مختارات من الدليل ({allTools.length} أداة)
-            </span>
+            <span className="text-xs text-[#790D43]">مختارات من الدليل</span>
             <h2 className="font-foda mt-1 text-2xl text-[#151515] sm:text-3xl">
               أدوات الذكاء الاصطناعي
             </h2>
@@ -171,9 +167,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* موضع إعلاني هادئ ومتجاوب */}
+      {/* وحدة إعلان Adsterra NativeBanner فوق التذييل مباشرة */}
       <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8">
-        <AdSlot slotName="home-bottom-banner" variant="banner" />
+        <AdsterraNativeBanner />
       </div>
     </>
   );

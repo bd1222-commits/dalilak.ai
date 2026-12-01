@@ -176,6 +176,7 @@ export async function getAdminPrompts(): Promise<PromptItem[]> {
     categoryAr: row.category_ar,
     promptText: row.prompt_text,
     usageTipsAr: row.usage_tips_ar ?? "",
+    iconName: row.icon_name ?? null,
     imageUrl: row.image_url ?? null,
     isDemoData: row.is_demo_data ?? false,
     isFeatured: row.is_featured ?? false,

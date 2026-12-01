@@ -84,6 +84,7 @@ export interface PromptItem {
   categoryAr: string;
   promptText: string;
   usageTipsAr: string;
+  iconName?: string | null;
   imageUrl?: string | null;
   isDemoData: boolean;
   isFeatured: boolean;

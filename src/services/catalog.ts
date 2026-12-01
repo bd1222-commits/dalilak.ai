@@ -238,6 +238,7 @@ export async function getAllPrompts(): Promise<PromptItem[]> {
       categoryAr: row.category_ar,
       promptText: row.prompt_text,
       usageTipsAr: row.usage_tips_ar ?? "",
+      iconName: row.icon_name ?? null,
       imageUrl: row.image_url ?? null,
       isDemoData: row.is_demo_data ?? true,
       isFeatured: row.is_featured ?? false,

@@ -343,17 +343,16 @@ export function EbooksManagerClient({
 
               <div>
                 <label className="mb-1.5 block text-xs text-[#151515]">
-                  رابط تحميل أو قراءة الكتاب *
+                  رابط تحميل الكتاب (PDF أو رابط مباشر — يُفعّل زر «تحميل الكتاب» عند إضافته)
                 </label>
                 <input
                   type="text"
-                  required
                   dir="ltr"
                   value={form.downloadUrl}
                   onChange={(e) =>
                     setForm({ ...form, downloadUrl: e.target.value })
                   }
-                  placeholder="https://..."
+                  placeholder="https://... (اتركه فارغاً إذا لم يتوفر بعد)"
                   className="h-11 w-full rounded-xl border border-[#790D43]/20 bg-[#F8F9FC] px-3.5 text-sm focus:border-[#790D43] focus:bg-[#FFFFFF] focus:outline-none"
                 />
               </div>

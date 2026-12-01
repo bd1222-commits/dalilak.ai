@@ -130,16 +130,9 @@ export function ToolCard({ tool }: ToolCardProps) {
           </div>
 
           <div className="border-t border-[#790D43]/10 pt-2.5">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 text-[#790D43]">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                حدود ومزايا الخطة المجانية:
-              </span>
-              {tool.isDemoData && (
-                <span className="rounded-md bg-[#F2B99F]/40 px-1.5 py-0.5 text-[10px] text-[#790D43]">
-                  بيانات تجريبية
-                </span>
-              )}
+            <div className="mb-1 flex items-center gap-1 text-[#790D43]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>حدود ومزايا الخطة المجانية:</span>
             </div>
             <p className="leading-relaxed text-[#151515]/80">
               {tool.freePlanLimitsAr}

@@ -42,9 +42,6 @@ export function Footer({ siteSettings }: FooterProps) {
               {siteSettings?.siteDescriptionAr ??
                 "منصة عربية متخصصة في اكتشاف أدوات الذكاء الاصطناعي وأدوات الفايب كودينغ والكتب والبرومبتات الجاهزة، مع توضيح المزايا والقيود الحقيقية للخطط المجانية بعيداً عن الوعود المضللة."}
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#F2B99F]/30 px-3.5 py-1.5 text-xs text-[#790D43]">
-              <span>تصميم أولي جاهز للربط مع Supabase وPWA</span>
-            </div>
           </div>
 
           {/* روابط الأقسام الرئيسية */}
@@ -66,7 +63,7 @@ export function Footer({ siteSettings }: FooterProps) {
                   href="/tools"
                   className="text-[#151515]/80 transition-colors hover:text-[#790D43]"
                 >
-                  أدوات الذكاء الاصطناعي (25 أداة)
+                  أدوات الذكاء الاصطناعي
                 </Link>
               </li>
               <li>
@@ -123,7 +120,12 @@ export function Footer({ siteSettings }: FooterProps) {
         {/* شريط الحقوق */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#790D43]/10 pt-6 text-xs text-[#151515]/70 sm:flex-row">
           <p>© {new Date().getFullYear()} دليلك AI – DALILAK AI. جميع الحقوق محفوظة.</p>
-          <p>موجّه لصنّاع المحتوى، الطلاب، والمطورين العرب.</p>
+          <Link
+            href="/admin/login"
+            className="transition-colors hover:text-[#790D43]"
+          >
+            موجّه لصنّاع المحتوى والطلاب والمطورين العرب
+          </Link>
         </div>
       </div>
     </footer>

@@ -24,7 +24,7 @@ export default async function EbooksPage() {
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-[#151515]/80 sm:text-base">
           كتب ومذكرات رقمية مركّزة تساعدك على الانتقال من استكشاف الأدوات إلى
-          بناء مشاريع حقيقية. (الأغلفة والملخصات المعروضة نماذج تجريبية للتصميم).
+          بناء مشاريع حقيقية.
         </p>
       </header>
 

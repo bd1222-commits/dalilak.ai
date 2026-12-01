@@ -39,8 +39,8 @@ export default function ContactPage() {
               تحديث بيانات الأدوات
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#151515]/75">
-              يمكن ربط هذه الصفحة بنموذج Tally أو نموذج Supabase عند الإطلاق
-              الفعلي.
+              يمكنك مراسلتنا لاقتراح أدوات جديدة أو الإبلاغ عن أي تحديث في خطط
+              الأدوات المجانية.
             </p>
           </div>
         </div>

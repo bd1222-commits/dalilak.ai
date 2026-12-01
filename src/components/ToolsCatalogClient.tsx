@@ -94,7 +94,7 @@ export function ToolsCatalogClient({
             لم يتم العثور على أدوات مطابقة
           </h3>
           <p className="mt-2 text-sm text-[#151515]/70">
-            جرّب البحث باسم أداة أخرى أو عرض جميع الأدوات الـ 25.
+            جرّب البحث باسم أداة أخرى أو عرض جميع الأدوات.
           </p>
           <button
             type="button"
@@ -116,7 +116,7 @@ export function ToolsCatalogClient({
               <section key={category.slug} id={category.slug} className="space-y-5">
                 <div className="border-b border-[#790D43]/12 pb-3">
                   <span className="text-xs text-[#790D43]">
-                    المجموعة {idx + 1} • {groupTools.length} أدوات
+                    المجموعة {idx + 1}
                   </span>
                   <h2 className="font-foda mt-1 text-2xl text-[#151515]">
                     {category.nameAr}

@@ -320,6 +320,7 @@ export async function savePromptAction(formData: FormData): Promise<ActionResult
     ).trim();
     const promptText = String(formData.get("prompt_text") || "").trim();
     const usageTipsAr = String(formData.get("usage_tips_ar") || "").trim();
+    const iconName = String(formData.get("icon_name") || "sparkles").trim();
     const imageUrl = String(formData.get("image_url") || "").trim() || null;
     const isPublished = formData.get("is_published") === "true";
     const isFeatured = formData.get("is_featured") === "true";
@@ -359,6 +360,7 @@ export async function savePromptAction(formData: FormData): Promise<ActionResult
       recommended_tool: recommendedTool,
       prompt_text: promptText,
       usage_tips_ar: usageTipsAr,
+      icon_name: iconName,
       image_url: imageUrl,
       is_published: isPublished,
       is_featured: isFeatured,
@@ -488,10 +490,22 @@ export async function saveEbookAction(formData: FormData): Promise<ActionResult>
     const isPublished = formData.get("is_published") === "true";
     const isFeatured = formData.get("is_featured") === "true";
 
-    if (!titleAr || !shortDescriptionAr || !categoryAr || !downloadUrl) {
+    if (!titleAr || !shortDescriptionAr || !categoryAr) {
       return {
         ok: false,
-        message: "يرجى تعبئة اسم الكتاب والوصف والتصنيف ورابط القراءة/التحميل.",
+        message: "يرجى تعبئة اسم الكتاب والوصف المختصر والتصنيف.",
+      };
+    }
+
+    if (
+      downloadUrl &&
+      !downloadUrl.startsWith("https://") &&
+      !downloadUrl.startsWith("http://") &&
+      !downloadUrl.startsWith("/")
+    ) {
+      return {
+        ok: false,
+        message: "يرجى إدخال رابط تحميل صحيح يبدأ بـ https:// أو تركه فارغاً.",
       };
     }
 

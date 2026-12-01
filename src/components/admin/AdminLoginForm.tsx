@@ -21,15 +21,13 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
     setErrorMsg(null);
 
     if (!supabaseConfigured) {
-      setErrorMsg(
-        "يرجى إعداد متغيرات Supabase في ملف .env.local أولاً لتفعيل تسجيل الدخول."
-      );
+      setErrorMsg("خدمة تسجيل الدخول غير مفعّلة حالياً.");
       return;
     }
 
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
-      setErrorMsg("تعذر تهيئة عميل Supabase.");
+      setErrorMsg("تعذر الاتصال بخدمة المصادقة.");
       return;
     }
 
@@ -56,18 +54,14 @@ export function AdminLoginForm({ supabaseConfigured }: AdminLoginFormProps) {
 
       if (adminErr) {
         await supabase.auth.signOut();
-        setErrorMsg(
-          `خطأ في التحقق من صلاحيات قاعدة البيانات (${adminErr.code || adminErr.message}). تأكد من تشغيل schema.sql المحدّث.`
-        );
+        setErrorMsg("تعذر التحقق من صلاحيات الدخول حالياً، يرجى المحاولة مجدداً.");
         setLoading(false);
         return;
       }
 
       if (!adminRow) {
         await supabase.auth.signOut();
-        setErrorMsg(
-          "هذا الحساب مسجل في Supabase Auth لكنه غير مصرح له بصلاحيات المدير في جدول admin_users."
-        );
+        setErrorMsg("عذراً، هذا الحساب لا يملك صلاحية الدخول إلى لوحة الإدارة.");
         setLoading(false);
         return;
       }
