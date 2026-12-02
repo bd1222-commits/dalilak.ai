@@ -113,6 +113,30 @@ export function Footer({ siteSettings }: FooterProps) {
                   تواصل معنا
                 </Link>
               </li>
+              {siteSettings?.telegramUrl && (
+                <li>
+                  <a
+                    href={siteSettings.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#151515]/80 transition-colors hover:text-[#790D43]"
+                  >
+                    قناة التليجرام
+                  </a>
+                </li>
+              )}
+              {siteSettings?.twitterUrl && (
+                <li>
+                  <a
+                    href={siteSettings.twitterUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#151515]/80 transition-colors hover:text-[#790D43]"
+                  >
+                    حساب X (تويتر)
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>

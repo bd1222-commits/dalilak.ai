@@ -98,23 +98,34 @@ export function PromptsManagerClient({
     setBusy(true);
     setFeedback(null);
 
-    const fd = new FormData();
-    fd.append("id", form.id);
-    fd.append("title_ar", form.titleAr);
-    fd.append("short_description_ar", form.shortDescriptionAr);
-    fd.append("category_ar", form.categoryAr);
-    fd.append("recommended_tool", form.recommendedTool);
-    fd.append("prompt_text", form.promptText);
-    fd.append("usage_tips_ar", form.usageTipsAr);
-    fd.append("icon_name", form.iconName);
-    fd.append("image_url", form.imageUrl);
-    fd.append("is_published", String(form.isPublished));
-    fd.append("is_featured", String(form.isFeatured));
+    try {
+      const fd = new FormData();
+      fd.append("id", form.id);
+      fd.append("title_ar", form.titleAr);
+      fd.append("short_description_ar", form.shortDescriptionAr);
+      fd.append("category_ar", form.categoryAr);
+      fd.append("recommended_tool", form.recommendedTool);
+      fd.append("prompt_text", form.promptText);
+      fd.append("usage_tips_ar", form.usageTipsAr);
+      fd.append("icon_name", form.iconName);
+      fd.append("image_url", form.imageUrl);
+      fd.append("is_published", String(form.isPublished));
+      fd.append("is_featured", String(form.isFeatured));
 
-    const res = await savePromptAction(fd);
-    setBusy(false);
-    setFeedback(res);
-    if (res.ok) setModalOpen(false);
+      const res = await savePromptAction(fd);
+      setFeedback(res);
+      if (res.ok) setModalOpen(false);
+    } catch (err) {
+      setFeedback({
+        ok: false,
+        message:
+          err instanceof Error
+            ? `تعذر حفظ البرومبت: ${err.message}`
+            : "حدث خطأ غير متوقع أثناء حفظ البرومبت.",
+      });
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleTogglePublish = async (p: PromptItem) => {
@@ -293,6 +304,11 @@ export function PromptsManagerClient({
             </div>
 
             <form onSubmit={handleSave} className="mt-5 space-y-4">
+              {feedback && !feedback.ok && (
+                <div className="rounded-xl border border-[#790D43]/30 bg-[#F2B99F]/35 px-4 py-2.5 text-xs text-[#790D43]">
+                  {feedback.message}
+                </div>
+              )}
               <div>
                 <label className="mb-1.5 block text-xs text-[#151515]">
                   عنوان البرومبت *

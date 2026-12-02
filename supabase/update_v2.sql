@@ -1,9 +1,37 @@
 -- ============================================================================
 -- تحديث غير هدّام لقاعدة البيانات الحالية في Supabase
--- يضيف عمود أيقونة البرومبت ويحدّث الأوصاف المبسطة دون حذف أي صفوف
+-- 1. يضيف عمود icon_name لجدول البرومبتات
+-- 2. يضمن وجود حاوية التخزين dalilak-media وسياسات الرفع للمدير
+-- 3. يحدّث أوصاف الأدوات الـ 25 والأيقونات وإزالة الروابط الوهمية دون حذف أي صف
 -- ============================================================================
 
 alter table public.prompts add column if not exists icon_name text default 'sparkles';
+
+insert into storage.buckets (id, name, public)
+values ('dalilak-media', 'dalilak-media', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "Public read dalilak media" on storage.objects;
+drop policy if exists "Admin upload dalilak media" on storage.objects;
+drop policy if exists "Admin update dalilak media" on storage.objects;
+drop policy if exists "Admin delete dalilak media" on storage.objects;
+
+create policy "Public read dalilak media" on storage.objects
+  for select to anon, authenticated
+  using (bucket_id = 'dalilak-media');
+
+create policy "Admin upload dalilak media" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'dalilak-media' and public.is_admin());
+
+create policy "Admin update dalilak media" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'dalilak-media' and public.is_admin())
+  with check (bucket_id = 'dalilak-media' and public.is_admin());
+
+create policy "Admin delete dalilak media" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'dalilak-media' and public.is_admin());
 
 update public.tools set short_description_ar = 'أداة تتيح لك إنشاء المواقع والتطبيقات وتجربة نماذج الذكاء الاصطناعي، بالإضافة إلى توليد الأصوات والتعامل مع تقنيات الذكاء الاصطناعي.', detailed_overview_ar = 'تساعدك Google AI Studio على اختبار نماذج جوجل مباشرة في المتصفح وبناء النماذج الأولية واستخراج مفاتيح الربط البرمجي لمشاريعك.', free_plan_limits_ar = 'توفر طبقة مجانية لتجربة النماذج وبناء النماذج الأولية ضمن حدود طلبات يومية محددة في الموقع الرسمي.', is_demo_data = false where slug = 'google-ai-studio';
 update public.tools set short_description_ar = 'أداة تتيح لك بناء مواقع وتطبيقات ويب كاملة بمجرد كتابة وصف فكرتك، مع إمكانية التعديل المباشر والربط بقواعد البيانات.', detailed_overview_ar = 'تتيح Lovable تحويل الأوصاف النصية إلى واجهات وتطبيقات ويب قابلة للتعديل والمزامنة مع GitHub وSupabase.', free_plan_limits_ar = 'تتيح رصيد رسائل مجاني محدود يومياً وشهرياً لبناء وتجربة المشاريع الأولية وفق سياسة المنصة.', is_demo_data = false where slug = 'lovable';

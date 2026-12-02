@@ -121,29 +121,40 @@ export function ToolsManagerClient({
     setBusy(true);
     setFeedback(null);
 
-    const fd = new FormData();
-    fd.append("id", form.id);
-    fd.append("name", form.name);
-    fd.append("slug", form.slug);
-    fd.append("category_slug", form.categorySlug);
-    fd.append("logo_url", form.logoUrl);
-    fd.append("short_description_ar", form.shortDescriptionAr);
-    fd.append("detailed_overview_ar", form.detailedOverviewAr);
-    fd.append("official_url", form.officialUrl);
-    fd.append("free_plan_type", form.freePlanType);
-    fd.append("requires_card", form.requiresCard);
-    fd.append("free_plan_limits_ar", form.freePlanLimitsAr);
-    fd.append("free_plan_features_ar", form.freePlanFeaturesAr);
-    fd.append("arabic_support_ar", form.arabicSupportAr);
-    fd.append("tutorial_video_url", form.tutorialVideoUrl);
-    fd.append("last_verified_at", form.lastVerifiedAt);
-    fd.append("is_published", String(form.isPublished));
+    try {
+      const fd = new FormData();
+      fd.append("id", form.id);
+      fd.append("name", form.name);
+      fd.append("slug", form.slug);
+      fd.append("category_slug", form.categorySlug);
+      fd.append("logo_url", form.logoUrl);
+      fd.append("short_description_ar", form.shortDescriptionAr);
+      fd.append("detailed_overview_ar", form.detailedOverviewAr);
+      fd.append("official_url", form.officialUrl);
+      fd.append("free_plan_type", form.freePlanType);
+      fd.append("requires_card", form.requiresCard);
+      fd.append("free_plan_limits_ar", form.freePlanLimitsAr);
+      fd.append("free_plan_features_ar", form.freePlanFeaturesAr);
+      fd.append("arabic_support_ar", form.arabicSupportAr);
+      fd.append("tutorial_video_url", form.tutorialVideoUrl);
+      fd.append("last_verified_at", form.lastVerifiedAt);
+      fd.append("is_published", String(form.isPublished));
 
-    const res = await saveToolAction(fd);
-    setBusy(false);
-    setFeedback(res);
-    if (res.ok) {
-      setModalOpen(false);
+      const res = await saveToolAction(fd);
+      setFeedback(res);
+      if (res.ok) {
+        setModalOpen(false);
+      }
+    } catch (err) {
+      setFeedback({
+        ok: false,
+        message:
+          err instanceof Error
+            ? `تعذر حفظ الأداة: ${err.message}`
+            : "حدث خطأ غير متوقع أثناء حفظ الأداة.",
+      });
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -322,6 +333,11 @@ export function ToolsManagerClient({
             </div>
 
             <form onSubmit={handleSave} className="mt-5 space-y-4">
+              {feedback && !feedback.ok && (
+                <div className="rounded-xl border border-[#790D43]/30 bg-[#F2B99F]/35 px-4 py-2.5 text-xs text-[#790D43]">
+                  {feedback.message}
+                </div>
+              )}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs text-[#151515]">

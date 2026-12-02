@@ -93,22 +93,33 @@ export function EbooksManagerClient({
     setBusy(true);
     setFeedback(null);
 
-    const fd = new FormData();
-    fd.append("id", form.id);
-    fd.append("title_ar", form.titleAr);
-    fd.append("short_description_ar", form.shortDescriptionAr);
-    fd.append("category_ar", form.categoryAr);
-    fd.append("download_url", form.downloadUrl);
-    fd.append("pages_label_ar", form.pagesLabelAr);
-    fd.append("cover_theme", form.coverTheme);
-    fd.append("cover_image_url", form.coverImageUrl);
-    fd.append("is_published", String(form.isPublished));
-    fd.append("is_featured", String(form.isFeatured));
+    try {
+      const fd = new FormData();
+      fd.append("id", form.id);
+      fd.append("title_ar", form.titleAr);
+      fd.append("short_description_ar", form.shortDescriptionAr);
+      fd.append("category_ar", form.categoryAr);
+      fd.append("download_url", form.downloadUrl);
+      fd.append("pages_label_ar", form.pagesLabelAr);
+      fd.append("cover_theme", form.coverTheme);
+      fd.append("cover_image_url", form.coverImageUrl);
+      fd.append("is_published", String(form.isPublished));
+      fd.append("is_featured", String(form.isFeatured));
 
-    const res = await saveEbookAction(fd);
-    setBusy(false);
-    setFeedback(res);
-    if (res.ok) setModalOpen(false);
+      const res = await saveEbookAction(fd);
+      setFeedback(res);
+      if (res.ok) setModalOpen(false);
+    } catch (err) {
+      setFeedback({
+        ok: false,
+        message:
+          err instanceof Error
+            ? `تعذر حفظ الكتاب: ${err.message}`
+            : "حدث خطأ غير متوقع أثناء حفظ الكتاب.",
+      });
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleTogglePublish = async (b: EbookItem) => {
@@ -279,6 +290,11 @@ export function EbooksManagerClient({
             </div>
 
             <form onSubmit={handleSave} className="mt-5 space-y-4">
+              {feedback && !feedback.ok && (
+                <div className="rounded-xl border border-[#790D43]/30 bg-[#F2B99F]/35 px-4 py-2.5 text-xs text-[#790D43]">
+                  {feedback.message}
+                </div>
+              )}
               <div>
                 <label className="mb-1.5 block text-xs text-[#151515]">
                   اسم الكتاب *

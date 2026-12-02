@@ -329,13 +329,18 @@ drop policy if exists "Admin update dalilak media" on storage.objects;
 drop policy if exists "Admin delete dalilak media" on storage.objects;
 
 create policy "Public read dalilak media" on storage.objects
-  for select using (bucket_id = 'dalilak-media');
+  for select to anon, authenticated
+  using (bucket_id = 'dalilak-media');
 
 create policy "Admin upload dalilak media" on storage.objects
-  for insert with check (bucket_id = 'dalilak-media' and public.is_admin());
+  for insert to authenticated
+  with check (bucket_id = 'dalilak-media' and public.is_admin());
 
 create policy "Admin update dalilak media" on storage.objects
-  for update using (bucket_id = 'dalilak-media' and public.is_admin());
+  for update to authenticated
+  using (bucket_id = 'dalilak-media' and public.is_admin())
+  with check (bucket_id = 'dalilak-media' and public.is_admin());
 
 create policy "Admin delete dalilak media" on storage.objects
-  for delete using (bucket_id = 'dalilak-media' and public.is_admin());
+  for delete to authenticated
+  using (bucket_id = 'dalilak-media' and public.is_admin());

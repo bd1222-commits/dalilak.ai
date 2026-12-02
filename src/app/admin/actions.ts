@@ -48,7 +48,8 @@ function slugifySafe(input: string, fallbackPrefix: string): string {
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
-  return cleaned || `${fallbackPrefix}-${Date.now()}`;
+  const suffix = Math.random().toString(36).slice(2, 6);
+  return cleaned ? `${cleaned}-${suffix}` : `${fallbackPrefix}-${Date.now()}-${suffix}`;
 }
 
 async function logAdminActivity(
@@ -109,10 +110,10 @@ export async function uploadMediaAction(
       .toString(36)
       .slice(2, 8)}.${ext}`;
 
-    const arrayBuffer = await file.arrayBuffer();
+    const fileBuffer = Buffer.from(await file.arrayBuffer());
     const { error } = await supabase.storage
       .from("dalilak-media")
-      .upload(filePath, arrayBuffer, {
+      .upload(filePath, fileBuffer, {
         contentType: file.type || "image/png",
         upsert: false,
       });
@@ -315,9 +316,8 @@ export async function savePromptAction(formData: FormData): Promise<ActionResult
       formData.get("short_description_ar") || ""
     ).trim();
     const categoryAr = String(formData.get("category_ar") || "").trim();
-    const recommendedTool = String(
-      formData.get("recommended_tool") || ""
-    ).trim();
+    const recommendedTool =
+      String(formData.get("recommended_tool") || "").trim() || "عام";
     const promptText = String(formData.get("prompt_text") || "").trim();
     const usageTipsAr = String(formData.get("usage_tips_ar") || "").trim();
     const iconName = String(formData.get("icon_name") || "sparkles").trim();
@@ -325,16 +325,10 @@ export async function savePromptAction(formData: FormData): Promise<ActionResult
     const isPublished = formData.get("is_published") === "true";
     const isFeatured = formData.get("is_featured") === "true";
 
-    if (
-      !titleAr ||
-      !shortDescriptionAr ||
-      !categoryAr ||
-      !recommendedTool ||
-      !promptText
-    ) {
+    if (!titleAr || !shortDescriptionAr || !categoryAr || !promptText) {
       return {
         ok: false,
-        message: "يرجى تعبئة العنوان والوصف والتصنيف والأداة المناسبة ومحتوى البرومبت.",
+        message: "يرجى تعبئة العنوان والوصف والتصنيف ومحتوى البرومبت.",
       };
     }
 
@@ -353,22 +347,43 @@ export async function savePromptAction(formData: FormData): Promise<ActionResult
       }
     }
 
-    const payload = {
+    const basePayload = {
       title_ar: titleAr,
       short_description_ar: shortDescriptionAr,
       category_ar: categoryAr,
       recommended_tool: recommendedTool,
       prompt_text: promptText,
       usage_tips_ar: usageTipsAr,
-      icon_name: iconName,
       image_url: imageUrl,
       is_published: isPublished,
       is_featured: isFeatured,
       is_demo_data: false,
     };
 
+    const payloadWithIcon = {
+      ...basePayload,
+      icon_name: iconName,
+    };
+
+    const isMissingIconCol = (msg?: string, code?: string) =>
+      code === "PGRST204" ||
+      code === "42703" ||
+      Boolean(msg && msg.toLowerCase().includes("icon_name"));
+
     if (id) {
-      const { error } = await supabase.from("prompts").update(payload).eq("id", id);
+      let { error } = await supabase
+        .from("prompts")
+        .update(payloadWithIcon)
+        .eq("id", id);
+
+      if (error && isMissingIconCol(error.message, error.code)) {
+        const retry = await supabase
+          .from("prompts")
+          .update(basePayload)
+          .eq("id", id);
+        error = retry.error;
+      }
+
       if (error) {
         return { ok: false, message: `تعذر تحديث البرومبت: ${error.message}` };
       }
@@ -382,11 +397,20 @@ export async function savePromptAction(formData: FormData): Promise<ActionResult
       revalidatePublicSite();
       return { ok: true, message: `تم تحديث برومبت «${titleAr}» بنجاح.` };
     } else {
-      const { error } = await supabase.from("prompts").insert({
-        ...payload,
+      const insertBase = {
+        ...basePayload,
         slug: slugifySafe(titleAr, "prompt"),
         sort_order: 50,
-      });
+      };
+      let { error } = await supabase
+        .from("prompts")
+        .insert({ ...insertBase, icon_name: iconName });
+
+      if (error && isMissingIconCol(error.message, error.code)) {
+        const retry = await supabase.from("prompts").insert(insertBase);
+        error = retry.error;
+      }
+
       if (error) {
         return { ok: false, message: `تعذر إضافة البرومبت: ${error.message}` };
       }
