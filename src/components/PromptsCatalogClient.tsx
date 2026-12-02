@@ -65,7 +65,7 @@ export function PromptsCatalogClient({ prompts }: PromptsCatalogClientProps) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 md:grid-cols-2 md:gap-5">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {filtered.map((prompt) => (
             <PromptCard key={prompt.id} prompt={prompt} />
           ))}

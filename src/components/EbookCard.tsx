@@ -86,7 +86,7 @@ function RealisticBookCover({ ebook }: { ebook: EbookItem }) {
           </div>
         ) : (
           <div
-            className={`relative flex h-full w-full flex-col justify-between p-2.5 pr-5 sm:p-5 sm:pr-7 ${style.bg} ${style.text}`}
+            className={`relative flex h-full w-full flex-col justify-between p-5 pr-7 ${style.bg} ${style.text}`}
           >
             {/* زخرفة هندسية ناعمة لغلاف الكتاب */}
             <div
@@ -98,27 +98,27 @@ function RealisticBookCover({ ebook }: { ebook: EbookItem }) {
 
             {/* إطار داخلي يحاكي طباعة الأغلفة الاحترافية */}
             <div
-              className={`relative z-10 flex h-full flex-col justify-between rounded-xl border p-2 sm:p-3.5 ${style.border}`}
+              className={`relative z-10 flex h-full flex-col justify-between rounded-xl border p-3.5 ${style.border}`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-1">
+              <div className="flex items-center justify-between gap-2">
                 <span
-                  className={`max-w-full truncate rounded-full px-2 py-0.5 text-[9px] sm:px-2.5 sm:text-[10px] ${style.badge}`}
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] ${style.badge}`}
                 >
                   {ebook.categoryAr}
                 </span>
-                <BookOpen className="hidden h-4 w-4 opacity-80 sm:block" />
+                <BookOpen className="h-4 w-4 opacity-80" />
               </div>
 
-              <div className="my-auto py-1.5 sm:py-3">
-                <div className={`mb-1.5 h-1 w-8 rounded-full sm:mb-2.5 sm:w-10 ${style.accent}`} />
-                <h4 className="font-foda line-clamp-3 text-xs leading-snug text-current sm:text-lg">
+              <div className="my-auto py-3">
+                <div className={`mb-2.5 h-1 w-10 rounded-full ${style.accent}`} />
+                <h4 className="font-foda text-lg leading-snug text-current">
                   {ebook.titleAr}
                 </h4>
               </div>
 
-              <div className="flex items-center justify-between border-t border-current/15 pt-1.5 text-[9px] opacity-85 sm:pt-2.5 sm:text-[10px]">
+              <div className="flex items-center justify-between border-t border-current/15 pt-2.5 text-[10px] opacity-85">
                 <span>دليلك AI</span>
-                <span className="truncate">{ebook.pagesLabelAr || "كتاب إلكتروني"}</span>
+                <span>{ebook.pagesLabelAr || "كتاب إلكتروني"}</span>
               </div>
             </div>
           </div>
@@ -132,21 +132,21 @@ export function EbookCard({ ebook }: EbookCardProps) {
   const hasValidDownload = isValidDownloadUrl(ebook.downloadUrl);
 
   return (
-    <article className="dalilak-card group flex h-full min-w-0 flex-col justify-between overflow-hidden break-words p-2.5 sm:p-5">
-      <div className="min-w-0">
+    <article className="dalilak-card group flex h-full flex-col justify-between p-5">
+      <div>
         <RealisticBookCover ebook={ebook} />
 
-        <div className="mt-3 text-center sm:mt-5 sm:text-right">
-          <span className="inline-block max-w-full truncate rounded-full bg-[#F2B99F]/35 px-2.5 py-0.5 text-[10px] text-[#790D43] sm:px-3 sm:py-1 sm:text-[11px]">
+        <div className="mt-5 text-center sm:text-right">
+          <span className="inline-block rounded-full bg-[#F2B99F]/35 px-3 py-1 text-[11px] text-[#790D43]">
             {ebook.categoryAr}
           </span>
 
-          <h3 className="font-foda mt-2 text-xs text-[#151515] sm:mt-3 sm:text-lg">
+          <h3 className="font-foda mt-3 text-lg text-[#151515]">
             {ebook.titleAr}
           </h3>
 
           {ebook.shortDescriptionAr && (
-            <p className="mt-1.5 text-[11px] leading-relaxed text-[#151515]/80 sm:mt-2 sm:text-sm">
+            <p className="mt-2 text-sm leading-relaxed text-[#151515]/80">
               {ebook.shortDescriptionAr}
             </p>
           )}
@@ -154,21 +154,21 @@ export function EbookCard({ ebook }: EbookCardProps) {
       </div>
 
       {/* زر أساسي وحيد: تحميل الكتاب */}
-      <div className="mt-3 pt-1 sm:mt-5 sm:pt-2">
+      <div className="mt-5 pt-2">
         {hasValidDownload ? (
           <a
             href={ebook.downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#790D43] px-2.5 py-2 text-[11px] text-[#FFFFFF] transition-colors hover:bg-[#5E0933] sm:min-h-[44px] sm:gap-2 sm:px-4 sm:text-sm"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#790D43] px-4 py-2.5 text-sm text-[#FFFFFF] transition-colors hover:bg-[#5E0933]"
           >
-            <Download className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+            <Download className="h-4 w-4" />
             <span>تحميل الكتاب</span>
           </a>
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex min-h-[40px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-[#790D43]/15 bg-[#F8F9FC] px-2 py-2 text-center text-[10px] text-[#151515]/55 sm:min-h-[44px] sm:px-4 sm:text-xs"
+            className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-[#790D43]/15 bg-[#F8F9FC] px-4 py-2.5 text-xs text-[#151515]/55"
           >
             رابط التحميل غير متاح حالياً
           </span>

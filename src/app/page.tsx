@@ -100,7 +100,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-5">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {featuredTools.slice(0, 3).map((tool) => (
             <ToolCard key={tool.id} tool={tool} />
           ))}
@@ -129,7 +129,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-5">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {featuredEbooks.slice(0, 3).map((ebook) => (
               <EbookCard key={ebook.id} ebook={ebook} />
             ))}
@@ -159,7 +159,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-5">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {featuredPrompts.slice(0, 3).map((prompt) => (
               <PromptCard key={prompt.id} prompt={prompt} />
             ))}

@@ -62,11 +62,11 @@ export function ToolCard({ tool }: ToolCardProps) {
   const theme = getCoverTheme(tool.categorySlug);
 
   return (
-    <article className="dalilak-card flex h-full min-w-0 flex-col justify-between overflow-hidden break-words p-2.5 sm:p-5">
-      <div className="min-w-0">
+    <article className="dalilak-card flex h-full flex-col justify-between p-4 sm:p-5">
+      <div>
         {/* صورة / غلاف مرئي للأداة على غرار أغلفة الكتب */}
         <div
-          className={`relative flex min-h-[9.5rem] w-full flex-col justify-between overflow-hidden rounded-2xl p-2.5 sm:h-44 sm:p-4 ${theme.bg} ${theme.text}`}
+          className={`relative flex h-44 w-full flex-col justify-between overflow-hidden rounded-2xl p-4 ${theme.bg} ${theme.text}`}
         >
           <div
             className={`pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full opacity-20 ${theme.accent}`}
@@ -75,9 +75,9 @@ export function ToolCard({ tool }: ToolCardProps) {
             className={`pointer-events-none absolute -right-8 -bottom-10 h-28 w-28 rounded-full opacity-15 ${theme.accent}`}
           />
 
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-1.5">
+          <div className="relative z-10 flex items-center justify-between gap-2">
             <span
-              className={`max-w-full truncate rounded-full px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 ${getPlanBadgeStyle(
+              className={`rounded-full px-2.5 py-1 text-[10px] ${getPlanBadgeStyle(
                 tool.freePlanType
               )}`}
             >
@@ -86,18 +86,18 @@ export function ToolCard({ tool }: ToolCardProps) {
             <span className={`text-[10px] ${theme.subText}`}>دليلك AI</span>
           </div>
 
-          <div className="relative z-10 mt-2 flex flex-col items-start gap-2 sm:mt-0 sm:flex-row sm:items-center sm:gap-3.5">
+          <div className="relative z-10 flex items-center gap-3.5">
             <ToolLogo
               slug={tool.slug}
               name={tool.name}
               logoUrl={tool.logoUrl}
               size="lg"
             />
-            <div className="w-full min-w-0">
-              <h3 className="font-foda truncate text-sm text-current sm:text-xl">
+            <div className="min-w-0">
+              <h3 className="font-foda truncate text-xl text-current">
                 {tool.name}
               </h3>
-              <p className={`mt-0.5 line-clamp-1 text-[10px] sm:text-[11px] ${theme.subText}`}>
+              <p className={`mt-0.5 line-clamp-1 text-[11px] ${theme.subText}`}>
                 {tool.categoryNameAr}
               </p>
             </div>
@@ -105,33 +105,33 @@ export function ToolCard({ tool }: ToolCardProps) {
         </div>
 
         {/* الوصف المختصر */}
-        <p className="mt-3 text-xs leading-relaxed text-[#151515]/85 sm:mt-4 sm:text-sm">
+        <p className="mt-4 text-sm leading-relaxed text-[#151515]/85">
           {tool.shortDescriptionAr}
         </p>
 
         {/* تفاصيل الخطة المجانية والبطاقة واللغة العربية */}
-        <div className="mt-3 space-y-2 rounded-2xl border border-[#790D43]/10 bg-[#F8F9FC] p-2 text-[11px] sm:mt-4 sm:space-y-2.5 sm:p-3.5 sm:text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-1">
-            <span className="inline-flex items-center gap-1 text-[#151515]/75">
-              <CreditCard className="h-3.5 w-3.5 shrink-0 text-[#790D43]" />
+        <div className="mt-4 space-y-2.5 rounded-2xl border border-[#790D43]/10 bg-[#F8F9FC] p-3.5 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[#151515]/75">
+              <CreditCard className="h-3.5 w-3.5 text-[#790D43]" />
               البطاقة البنكية:
             </span>
             <span className="text-[#151515]">{tool.requiresCard}</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-1">
-            <span className="inline-flex items-center gap-1 text-[#151515]/75">
-              <Languages className="h-3.5 w-3.5 shrink-0 text-[#790D43]" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[#151515]/75">
+              <Languages className="h-3.5 w-3.5 text-[#790D43]" />
               اللغة العربية:
             </span>
-            <span className="text-[#151515]">
+            <span className="text-left text-[#151515]">
               {tool.arabicSupportAr}
             </span>
           </div>
 
-          <div className="border-t border-[#790D43]/10 pt-2">
+          <div className="border-t border-[#790D43]/10 pt-2.5">
             <div className="mb-1 flex items-center gap-1 text-[#790D43]">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              <ShieldCheck className="h-3.5 w-3.5" />
               <span>حدود ومزايا الخطة المجانية:</span>
             </div>
             <p className="leading-relaxed text-[#151515]/80">
@@ -142,18 +142,18 @@ export function ToolCard({ tool }: ToolCardProps) {
       </div>
 
       {/* التذييل: تاريخ آخر تحقق + زر اكتشف الأداة */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#790D43]/10 pt-3 sm:mt-5 sm:gap-3 sm:pt-4">
-        <div className="inline-flex items-center gap-1 text-[10px] text-[#151515]/65 sm:text-[11px]">
-          <CalendarCheck className="h-3.5 w-3.5 shrink-0 text-[#790D43]" />
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#790D43]/10 pt-4">
+        <div className="inline-flex items-center gap-1.5 text-[11px] text-[#151515]/65">
+          <CalendarCheck className="h-3.5 w-3.5 text-[#790D43]" />
           <span>آخر تحقق: {tool.lastVerifiedAt}</span>
         </div>
 
         <Link
           href={`/tools/${tool.slug}`}
-          className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#790D43] px-2.5 py-2 text-[11px] text-[#FFFFFF] transition-colors hover:bg-[#5E0933] sm:min-h-[44px] sm:w-auto sm:gap-2 sm:px-4 sm:text-xs"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#790D43] px-4 py-2 text-xs text-[#FFFFFF] transition-colors hover:bg-[#5E0933]"
         >
           <span>اكتشف الأداة</span>
-          <ArrowLeft className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+          <ArrowLeft className="h-4 w-4" />
         </Link>
       </div>
     </article>

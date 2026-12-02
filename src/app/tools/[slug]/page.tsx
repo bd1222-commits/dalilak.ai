@@ -219,7 +219,7 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
           <h2 className="font-foda mb-5 text-2xl text-[#151515]">
             أدوات أخرى في نفس المجموعة
           </h2>
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 md:grid-cols-3 md:gap-5">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {relatedTools.map((rel) => (
               <ToolCard key={rel.id} tool={rel} />
             ))}
