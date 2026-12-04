@@ -64,9 +64,9 @@ export function EbooksCatalogClient({ ebooks }: EbooksCatalogClientProps) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filtered.map((ebook) => (
-            <EbookCard key={ebook.id} ebook={ebook} />
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+          {filtered.map((ebook, index) => (
+            <EbookCard key={ebook.id} ebook={ebook} variantIndex={index} />
           ))}
         </div>
       )}

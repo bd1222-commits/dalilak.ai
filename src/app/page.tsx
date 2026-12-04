@@ -81,18 +81,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 1. قسم أدوات الذكاء الاصطناعي (3 بطاقات فقط) */}
+      {/* 1. قسم الكتب الإلكترونية في بداية الصفحة الرئيسية (كتابان في كل صف) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs text-[#790D43]">مختارات من الدليل</span>
+            <span className="text-xs text-[#790D43]">موارد تعليمية رقمية</span>
             <h2 className="font-foda mt-1 text-2xl text-[#151515] sm:text-3xl">
-              أدوات الذكاء الاصطناعي
+              الكتب الإلكترونية
             </h2>
           </div>
 
           <Link
-            href="/tools"
+            href="/ebooks"
             className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#790D43] px-5 py-2.5 text-xs text-[#FFFFFF] transition-colors hover:bg-[#5E0933]"
           >
             <span>عرض الكل</span>
@@ -100,28 +100,26 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {featuredTools.slice(0, 3).map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+          {featuredEbooks.slice(0, 3).map((ebook, index) => (
+            <EbookCard key={ebook.id} ebook={ebook} variantIndex={index} />
           ))}
         </div>
       </section>
 
-      {/* 2. قسم الكتب الإلكترونية (3 بطاقات فقط) */}
+      {/* 2. قسم أدوات الذكاء الاصطناعي */}
       <section className="border-t border-[#790D43]/10 bg-[#FFFFFF]/65 px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs text-[#790D43]">
-                موارد تعليمية رقمية
-              </span>
+              <span className="text-xs text-[#790D43]">مختارات من الدليل</span>
               <h2 className="font-foda mt-1 text-2xl text-[#151515] sm:text-3xl">
-                الكتب الإلكترونية
+                أدوات الذكاء الاصطناعي
               </h2>
             </div>
 
             <Link
-              href="/ebooks"
+              href="/tools"
               className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#790D43] px-5 py-2.5 text-xs text-[#FFFFFF] transition-colors hover:bg-[#5E0933]"
             >
               <span>عرض الكل</span>
@@ -129,15 +127,15 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {featuredEbooks.slice(0, 3).map((ebook) => (
-              <EbookCard key={ebook.id} ebook={ebook} />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {featuredTools.slice(0, 3).map((tool, index) => (
+              <ToolCard key={tool.id} tool={tool} variantIndex={index} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. قسم البرومبتات الجاهزة (3 بطاقات فقط) */}
+      {/* 3. قسم البرومبتات الجاهزة */}
       <section className="border-t border-[#790D43]/10 px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -159,9 +157,9 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {featuredPrompts.slice(0, 3).map((prompt) => (
-              <PromptCard key={prompt.id} prompt={prompt} />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {featuredPrompts.slice(0, 3).map((prompt, index) => (
+              <PromptCard key={prompt.id} prompt={prompt} variantIndex={index} />
             ))}
           </div>
         </div>

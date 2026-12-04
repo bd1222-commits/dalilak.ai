@@ -126,9 +126,9 @@ export function ToolsCatalogClient({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {groupTools.map((tool) => (
-                    <ToolCard key={tool.id} tool={tool} />
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {groupTools.map((tool, index) => (
+                    <ToolCard key={tool.id} tool={tool} variantIndex={index} />
                   ))}
                 </div>
               </section>
@@ -136,9 +136,9 @@ export function ToolsCatalogClient({
           })}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {filteredTools.map((tool, index) => (
+            <ToolCard key={tool.id} tool={tool} variantIndex={index} />
           ))}
         </div>
       )}

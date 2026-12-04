@@ -2,16 +2,25 @@
 
 import React, { useState } from "react";
 import { Check, Copy, Eye, X } from "lucide-react";
+import {
+  getEditorialCardTheme,
+  PromptIllustration,
+} from "@/components/EditorialIllustrations";
 import { PromptIcon } from "@/components/PromptIcon";
 import { PromptItem } from "@/types/catalog";
 
 interface PromptCardProps {
   prompt: PromptItem;
+  variantIndex?: number;
 }
 
-export function PromptCard({ prompt }: PromptCardProps) {
+export function PromptCard({ prompt, variantIndex }: PromptCardProps) {
   const [copied, setCopied] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+
+  const theme = getEditorialCardTheme(
+    variantIndex ?? prompt.sortOrder ?? prompt.titleAr
+  );
 
   const handleCopy = async () => {
     try {
@@ -25,50 +34,66 @@ export function PromptCard({ prompt }: PromptCardProps) {
 
   return (
     <>
-      <article className="dalilak-card flex h-full flex-col justify-between p-4 sm:p-5">
+      <article
+        className={`flex h-full flex-col justify-between rounded-[28px] border-2 border-[#151515] p-5 shadow-[0_6px_0_#151515] transition-transform duration-200 hover:-translate-y-0.5 sm:p-6 ${theme.surfaceClass}`}
+      >
         <div>
-          {/* غلاف مرئي متناسق مع بطاقات الأدوات يضم أيقونة البرومبت بدون نصوص إضافية فوقها */}
-          <div className="relative flex h-40 w-full flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#790D43] via-[#790D43] to-[#4A0627] p-4 text-[#FFFFFF]">
-            <div className="pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full bg-[#F2B99F] opacity-20" />
-            <div className="pointer-events-none absolute -right-8 -bottom-10 h-24 w-24 rounded-full bg-[#F2B99F] opacity-15" />
+          {/* الصف العلوي: الأيقونة وشارة الفئة والعنوان المبرز مع الرسم التوضيحي */}
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 text-[11px] ${theme.badgeClass}`}
+                >
+                  {prompt.categoryAr}
+                </span>
+              </div>
 
-            <div className="relative z-10 flex items-center justify-between gap-2">
-              <span className="rounded-full bg-[#F2B99F] px-2.5 py-1 text-[10px] text-[#151515]">
-                {prompt.categoryAr}
-              </span>
-              <span className="text-[10px] text-[#F2B99F]">دليلك AI</span>
+              <div className="flex items-center gap-3 pt-1">
+                <PromptIcon
+                  iconName={prompt.iconName}
+                  imageUrl={prompt.imageUrl}
+                  title={prompt.titleAr}
+                  size="md"
+                />
+                <h3 className="min-w-0">
+                  <span
+                    className={`font-foda inline-block max-w-full rounded-xl px-3 py-1 text-base leading-snug sm:text-lg ${theme.titleBgClass} ${theme.titleTextClass}`}
+                  >
+                    {prompt.titleAr}
+                  </span>
+                </h3>
+              </div>
             </div>
 
-            <div className="relative z-10 flex items-center gap-3.5">
-              <PromptIcon
+            <div className="shrink-0">
+              <PromptIllustration
+                theme={theme}
                 iconName={prompt.iconName}
-                imageUrl={prompt.imageUrl}
-                title={prompt.titleAr}
-                size="lg"
+                categoryName={prompt.categoryAr}
               />
-              <h3 className="font-foda line-clamp-2 text-base leading-snug text-[#FFFFFF] sm:text-lg">
-                {prompt.titleAr}
-              </h3>
             </div>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-[#151515]/85">
+          <p className={`mt-4 text-sm leading-relaxed ${theme.bodyTextClass}`}>
             {prompt.shortDescriptionAr}
           </p>
 
           {/* معاينة مقتطفة للبرومبت */}
-          <div className="mt-3.5 rounded-2xl border border-[#790D43]/10 bg-[#F8F9FC] p-3.5 text-xs leading-relaxed text-[#151515]/75">
-            <p className="line-clamp-3 whitespace-pre-line">
+          <div
+            className={`mt-3.5 rounded-2xl border p-3.5 text-xs leading-relaxed ${theme.infoBoxClass}`}
+          >
+            <p className={`line-clamp-3 whitespace-pre-line ${theme.bodyTextClass}`}>
               {prompt.promptText}
             </p>
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2.5 pt-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-current/12 pt-4">
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#790D43]/25 bg-[#FFFFFF] px-4 py-2 text-xs text-[#790D43] transition-colors hover:bg-[#F2B99F]/25"
+            className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${theme.secondaryBtnClass}`}
           >
             <Eye className="h-4 w-4" />
             <span>عرض البرومبت</span>
@@ -77,7 +102,7 @@ export function PromptCard({ prompt }: PromptCardProps) {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#790D43] px-4 py-2 text-xs text-[#FFFFFF] transition-colors hover:bg-[#5E0933]"
+            className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${theme.primaryBtnClass}`}
           >
             {copied ? (
               <>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { AdsterraPopunder } from "@/components/AdsterraPopunder";
 import { SiteShell } from "@/components/SiteShell";
 import {
   getPwaInstallSettings,
@@ -108,6 +109,8 @@ export default async function RootLayout({
             </Script>
           </>
         )}
+
+        <AdsterraPopunder />
 
         <SiteShell siteSettings={siteSettings} pwaSettings={pwaSettings}>
           {children}

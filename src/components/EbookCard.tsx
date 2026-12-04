@@ -1,9 +1,11 @@
 import React from "react";
 import { BookOpen, Download } from "lucide-react";
+import { getEditorialCardTheme } from "@/components/EditorialIllustrations";
 import { EbookItem } from "@/types/catalog";
 
 interface EbookCardProps {
   ebook: EbookItem;
+  variantIndex?: number;
 }
 
 function isValidDownloadUrl(url?: string | null): boolean {
@@ -17,7 +19,13 @@ function isValidDownloadUrl(url?: string | null): boolean {
   );
 }
 
-function RealisticBookCover({ ebook }: { ebook: EbookItem }) {
+function RealisticBookCover({
+  ebook,
+  isDarkCard,
+}: {
+  ebook: EbookItem;
+  isDarkCard: boolean;
+}) {
   const themeStyles: Record<
     EbookItem["coverTheme"],
     {
@@ -67,8 +75,14 @@ function RealisticBookCover({ ebook }: { ebook: EbookItem }) {
 
   return (
     <div className="mx-auto w-full max-w-[240px]">
-      {/* غلاف كتاب ثلاثي الأبعاد مع كعب جانبي وحواف صفحات */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-l-2xl rounded-r-md shadow-[0_14px_28px_rgba(21,21,21,0.16)] transition-transform duration-300 group-hover:-translate-y-1">
+      {/* غلاف كتاب ثلاثي الأبعاد مع كعب جانبي وحفاظ كامل على المقاس */}
+      <div
+        className={`relative aspect-[3/4] w-full overflow-hidden rounded-l-2xl rounded-r-md border-2 transition-transform duration-300 group-hover:-translate-y-1 ${
+          isDarkCard
+            ? "border-[#FFFFFF]/25 shadow-[0_12px_24px_rgba(0,0,0,0.35)]"
+            : "border-[#151515] shadow-[0_12px_24px_rgba(21,21,21,0.16)]"
+        }`}
+      >
         {/* كعب الكتاب على اليمين (RTL) */}
         <div
           aria-hidden="true"
@@ -88,7 +102,6 @@ function RealisticBookCover({ ebook }: { ebook: EbookItem }) {
           <div
             className={`relative flex h-full w-full flex-col justify-between p-5 pr-7 ${style.bg} ${style.text}`}
           >
-            {/* زخرفة هندسية ناعمة لغلاف الكتاب */}
             <div
               className={`pointer-events-none absolute -top-10 -left-10 h-32 w-32 rounded-full opacity-20 ${style.accent}`}
             />
@@ -96,7 +109,6 @@ function RealisticBookCover({ ebook }: { ebook: EbookItem }) {
               className={`pointer-events-none absolute -bottom-12 -left-6 h-28 w-28 rounded-full opacity-15 ${style.accent}`}
             />
 
-            {/* إطار داخلي يحاكي طباعة الأغلفة الاحترافية */}
             <div
               className={`relative z-10 flex h-full flex-col justify-between rounded-xl border p-3.5 ${style.border}`}
             >
@@ -128,25 +140,40 @@ function RealisticBookCover({ ebook }: { ebook: EbookItem }) {
   );
 }
 
-export function EbookCard({ ebook }: EbookCardProps) {
+export function EbookCard({ ebook, variantIndex }: EbookCardProps) {
   const hasValidDownload = isValidDownloadUrl(ebook.downloadUrl);
+  const theme = getEditorialCardTheme(
+    variantIndex ?? ebook.sortOrder ?? ebook.titleAr
+  );
 
   return (
-    <article className="dalilak-card group flex h-full flex-col justify-between p-5">
+    <article
+      className={`group flex h-full flex-col justify-between rounded-[28px] border-2 border-[#151515] p-4 shadow-[0_6px_0_#151515] transition-transform duration-200 hover:-translate-y-0.5 sm:p-5 ${theme.surfaceClass}`}
+    >
       <div>
-        <RealisticBookCover ebook={ebook} />
+        <RealisticBookCover ebook={ebook} isDarkCard={theme.isDark} />
 
-        <div className="mt-5 text-center sm:text-right">
-          <span className="inline-block rounded-full bg-[#F2B99F]/35 px-3 py-1 text-[11px] text-[#790D43]">
-            {ebook.categoryAr}
-          </span>
+        <div className="mt-3.5 text-center sm:text-right">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <span
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] ${theme.badgeClass}`}
+            >
+              {ebook.categoryAr}
+            </span>
+          </div>
 
-          <h3 className="font-foda mt-3 text-lg text-[#151515]">
-            {ebook.titleAr}
+          <h3 className="mt-2">
+            <span
+              className={`font-foda inline-block max-w-full rounded-xl px-3 py-1 text-base leading-snug sm:text-lg ${theme.titleBgClass} ${theme.titleTextClass}`}
+            >
+              {ebook.titleAr}
+            </span>
           </h3>
 
           {ebook.shortDescriptionAr && (
-            <p className="mt-2 text-sm leading-relaxed text-[#151515]/80">
+            <p
+              className={`mt-2 line-clamp-2 text-sm leading-relaxed ${theme.bodyTextClass}`}
+            >
               {ebook.shortDescriptionAr}
             </p>
           )}
@@ -154,13 +181,13 @@ export function EbookCard({ ebook }: EbookCardProps) {
       </div>
 
       {/* زر أساسي وحيد: تحميل الكتاب */}
-      <div className="mt-5 pt-2">
+      <div className="mt-3.5 border-t border-current/12 pt-3">
         {hasValidDownload ? (
           <a
             href={ebook.downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#790D43] px-4 py-2.5 text-sm text-[#FFFFFF] transition-colors hover:bg-[#5E0933]"
+            className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${theme.primaryBtnClass}`}
           >
             <Download className="h-4 w-4" />
             <span>تحميل الكتاب</span>
@@ -168,7 +195,7 @@ export function EbookCard({ ebook }: EbookCardProps) {
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-[#790D43]/15 bg-[#F8F9FC] px-4 py-2.5 text-xs text-[#151515]/55"
+            className={`inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center rounded-full border px-4 py-2 text-xs ${theme.infoBoxClass}`}
           >
             رابط التحميل غير متاح حالياً
           </span>
